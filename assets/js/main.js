@@ -1,6 +1,14 @@
 /* 語研 Speech Lab — 輕量增強（無 JS 時頁面內容仍然完整） */
 (function () {
   var cfg = window.YUYAN_SITE || {};
+  function track(eventName, params) {
+    if (typeof window.gtag === "function") window.gtag("event", eventName, params || {});
+  }
+  document.querySelectorAll('a[href*="instagram.com/speechlab.jyujin.hk"]').forEach(function (link) {
+    link.addEventListener("click", function () { track("click_instagram", { link_url: link.href }); });
+  });
+  var guideLink = document.querySelector("[data-age-download]");
+  if (guideLink) track("view_guide", { guide_title: guideLink.getAttribute("data-guide-title") || document.title });
   // 年份
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
@@ -114,7 +122,9 @@
       page: location.href,
       ts: new Date().toISOString()
     };
+    track("submit_child_age", { guide_title: payload.guide, child_age: age });
     var done = function () {
+      track(link.href.indexOf("drive.google.com") !== -1 ? "open_drive" : "download_guide", { guide_title: payload.guide, child_age: age });
       closeModal();
       openTarget(link, preOpened);
     };
@@ -138,6 +148,7 @@
 
   document.querySelectorAll("[data-age-download]").forEach(function (link) {
     link.addEventListener("click", function (event) {
+      track("click_download", { guide_title: link.getAttribute("data-guide-title") || document.title, link_url: link.href });
       if (!/^https:\/\//.test(ageCollectorUrl)) {
         console.warn("[語研] ageCollectorUrl 未設定，下載前年齡收集未啟用。");
         return; // fail-safe：直接開啟原本目標
