@@ -7,6 +7,11 @@ window.YUYAN_SITE = {
   instagramUrl: "https://www.instagram.com/speechlab.jyujin.hk/",
   /* 部署後改成正式網址，例：https://<github-username>.github.io/<repo>/ */
   siteUrl: "https://speechlab-jyujin-hk.github.io/",
+  /* 下載 pop-up 年齡收集（Google Sheet + Apps Script 後台）：
+     填入 Apps Script Web App 的 /exec URL 後，家長按下載會先彈出年齡問題，
+     答案 POST 到 Apps Script 寫入 Google Sheet；留空時直接開啟指南（fail-safe）。
+     例：https://script.google.com/macros/s/XXXX/exec */
+  ageCollectorUrl: "https://script.google.com/macros/s/AKfycbyDdvY-Q76343B1uVadbpiaQPbhZjEXVoXmGQMGxFek6xL2FEJjKG-2FHL_Cm0KICoo/exec",
   guides: [
     {
       slug: "expression",

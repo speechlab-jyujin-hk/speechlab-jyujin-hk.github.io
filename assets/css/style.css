@@ -72,6 +72,33 @@ details summary{cursor:pointer;font-weight:700}
 .notice{background:#FDF3E3;border:1px solid var(--yellow);border-radius:14px;padding:16px 20px}
 .disclaimer{color:var(--muted);font-size:14px}
 
+/* 下載 pop-up 年齡收集 */
+.age-hint{color:var(--muted);font-size:15px;margin:18px 0 8px}
+body.age-modal-open{overflow:hidden}
+.age-modal-overlay{position:fixed;inset:0;background:rgba(89,66,56,.45);
+  display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.age-modal-overlay[hidden]{display:none}
+.age-modal{position:relative;background:var(--paper);border:1px solid #F0E5D5;
+  border-top:6px solid var(--sage);border-radius:var(--radius);padding:26px 24px 22px;
+  width:100%;max-width:520px;max-height:calc(100vh - 36px);overflow:auto;
+  box-shadow:0 18px 48px rgba(89,66,56,.28)}
+.age-modal h3{font-size:1.35rem;margin:0 36px 4px 0}
+.age-modal-close{position:absolute;top:10px;right:12px;width:40px;height:40px;
+  border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:24px;
+  line-height:1;cursor:pointer}
+.age-modal-close:hover{background:#FBE9E2}
+.age-help{color:var(--muted);margin:0 0 16px}
+.age-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.age-options button{min-height:54px;border:2px solid #DCE7E0;border-radius:999px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;
+  padding:10px 14px;transition:background .15s,border-color .15s}
+.age-options button:hover{border-color:var(--sage);background:#EEF5F1}
+.age-options button:focus-visible,.btn:focus-visible,.age-modal-close:focus-visible{
+  outline:3px solid var(--blue);outline-offset:3px}
+.age-options button:disabled{cursor:wait;opacity:.65}
+.age-status{min-height:1.75em;color:#4C6B5E;margin:12px 0 4px;font-weight:700}
+.age-modal-cancel{margin-top:6px}
+
 /* Footer */
 footer.site{border-top:1px solid #EFE4D6;margin-top:40px;padding:30px 0 44px;color:var(--muted);font-size:15px}
 footer.site .brandline{color:var(--ink);font-weight:700}
@@ -82,4 +109,7 @@ footer nav a{margin-right:16px}
   .hero{padding:36px 0 26px}
   .hero h1{font-size:1.65rem}
   nav.main{margin-left:0}
+  .age-modal{padding:22px 18px 18px}
+  .age-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .age-options button{min-height:56px;padding:10px 8px}
 }
