@@ -17,7 +17,7 @@ window.YUYAN_SITE = {
       ages: "2–4 歲",
       topic: "詞彙・日常場景表達",
       landingPath: "free/expression/",
-      downloadPath: "downloads/輕鬆表達完整指南.pdf",
+      downloadUrl: "https://drive.google.com/file/d/1eClvCTS7gXYxQuQH1Pr3QTlP1dcpKKWu/view?usp=sharing",
       contents: ["三個場景任務卡（逛超市／乘車／家居）", "示範句＋升級句", "家長避雷對照表", "7 日打卡表"]
     },
     {
