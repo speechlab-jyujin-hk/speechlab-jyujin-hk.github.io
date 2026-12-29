@@ -31,11 +31,11 @@ window.YUYAN_SITE = {
       keyword: "指令",
       title: "居家 3 步指令分階練習清單",
       audience: "家長",
-      ages: "4–6 歲",
+      ages: "3–5 歲",
       topic: "理解・多步指令",
       landingPath: "free/instructions/",
-      downloadPath: "downloads/居家3步指令分階練習清單-家長指南.pdf",
-      contents: ["居家練習 3 步（拎專注／慢講加手勢／複述加讚賞）", "Level 1 兩步指令", "Level 2 三步指令加順序詞", "Level 3 時間／空間詞", "家長常見問題"]
+      downloadUrl: "https://drive.google.com/file/d/1FC69rjmtvISw3PHwKkTL2afVgKB4VjA7/view?usp=sharing",
+      contents: ["居家練習 3 步（取得專注／慢講加手勢／複述加讚賞）", "Level 1 兩步指令", "Level 2 三步指令加順序詞", "Level 3 時間／空間詞", "家長常見問題"]
     }
   ],
   /* 將來擴充位：有付費產品先填，唔好預先填價格。
