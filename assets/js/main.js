@@ -26,6 +26,24 @@
   var AGE_OPTIONS = ["2–3 歲", "3–4 歲", "4–5 歲", "5–6 歲", "6–9 歲", "9–12 歲", "其他"];
   var modal = null, lastTrigger = null, pendingLink = null, submitting = false;
 
+  // 去重：同一瀏覽器同一份教材只計第一次，避免家長重覆下載拉偏年齡統計。
+  // 已計過就跳過 pop-up 直接開啟；唔同教材各計一次。localStorage 用唔到就照舊彈 pop-up 收集。
+  function countedKey(link) {
+    return "yuyan-age-counted:" + (link.getAttribute("data-guide-title") || document.title);
+  }
+  function readCounted(link) {
+    try {
+      var raw = window.localStorage.getItem(countedKey(link));
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+  function markCounted(link, age) {
+    try {
+      window.localStorage.setItem(countedKey(link),
+        JSON.stringify({ age: age, ts: new Date().toISOString() }));
+    } catch (e) { /* 儲存被封鎖：下次照舊收集，唔影響開啟指南 */ }
+  }
+
   function buildModal() {
     modal = document.createElement("div");
     modal.className = "age-modal-overlay";
@@ -123,6 +141,7 @@
       ts: new Date().toISOString()
     };
     track("submit_child_age", { guide_title: payload.guide, child_age: age });
+    markCounted(link, age);
     var done = function () {
       track(link.href.indexOf("drive.google.com") !== -1 ? "open_drive" : "download_guide", { guide_title: payload.guide, child_age: age });
       closeModal();
@@ -152,6 +171,13 @@
       if (!/^https:\/\//.test(ageCollectorUrl)) {
         console.warn("[語研] ageCollectorUrl 未設定，下載前年齡收集未啟用。");
         return; // fail-safe：直接開啟原本目標
+      }
+      var counted = readCounted(link);
+      if (counted) {
+        // 已計過：唔彈 pop-up、唔再寫入 Sheet，直接開啟；GA4 開啟事件照計
+        track(link.href.indexOf("drive.google.com") !== -1 ? "open_drive" : "download_guide",
+          { guide_title: link.getAttribute("data-guide-title") || document.title, child_age: counted.age || "" });
+        return;
       }
       event.preventDefault();
       openModal(link);
